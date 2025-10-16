@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<launch> 
+
+    <node name="sound_player" pkg="sound_play" type="soundplay_node.py"  output="screen"/> 
+    <node pkg= "package_robot" type="control" name="robotControler" output="screen"/>
+    <node name="identify" pkg="identify_packages" type="identify"  output="screen"/> 
+
+</launch>

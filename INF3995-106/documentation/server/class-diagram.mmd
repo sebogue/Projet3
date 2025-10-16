@@ -1,0 +1,67 @@
+classDiagram
+    ControllerInterface --|> MissionController
+    ControllerInterface --|> LogsController
+    SocketInterface --|> MissionController
+    SocketInterface --|> RobotManager
+    MissionController --> RobotManager
+    MissionController --> DatabaseService
+    Server --> Application
+    Server --> DatabaseService
+    Server --> MissionManager
+    Application --> MissionController
+    Application --> LogsController
+
+    class Server{
+        - appPort: string
+        - server: http.Server
+        + Server(application: Application, databaseService: DatabaseService, missionManager: MissionManager): void
+        + init(): void
+        + onError(): void
+        + onListening(): void
+    }
+    class Application{
+        + app: express.Application
+        + Application(): void
+        + bindingRoutes(): void
+        + config(): void
+        + errorHandling(): void
+    }
+    class DatabaseService{
+        - client: MongoClient
+        - db: Db
+        + get database(): Db
+        + start(url: string): void
+        + close(): void
+        + initializeCollection(collection: string): void
+        - doesCollectionExist(collection: string): bool
+    }
+    class SocketInterface{
+        - sio: Socket.Server
+        + handleSocket(): void
+        + set socketManager(server: http.Server): void
+    }
+    class RobotManager{
+        - robots: Robots[]
+        + handleSocket(): void
+        + RobotManager(): void
+        + identify(): void
+        + updateRobot(code: string): void
+    }
+    class MissionManager{
+        - missions: Mission[]
+        + handleSocket(): void
+        + MissionManager(databaseService: DatabaseService, robotManager: RobotManager): void
+        + startMission(): void
+        + finishMission(): void 
+    }
+    class ControllerInterface{
+        + router: router
+        + configureRouter(): void
+    }
+    class MissionController{
+        + configureRouter(): void
+    }
+    class LogsController{
+        + configureRouter(): void
+    }
+

@@ -1,0 +1,27 @@
+sequenceDiagram
+    Robot ->> Server: connect()
+    Robot2 ->> Server: connect()
+    par broadcast the start of the mission
+        Server ->> Robot2: startMission()
+    and
+        Server ->> Robot: startMission()
+    end
+    loop
+        break when the mission is finished or iterumpt
+            Server ->> Robot: finishMission()
+            Server ->> Robot2: finishMission() 
+        end
+        Robot ->> Server: statusRobot()
+        par broadcast the status of the mission
+            Robot ->> Server: statusMission()
+        and
+            Robot ->> Robot2: statusMission()
+        end
+        Robot2 ->> Server: statusRobot()
+        par broadcast the status of the mission
+            Robot2 ->> Server: statusMission()
+        and
+            Robot2 ->> Robot: statusMission()
+        end
+    end
+

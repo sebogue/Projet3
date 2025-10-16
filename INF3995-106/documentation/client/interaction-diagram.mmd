@@ -1,0 +1,27 @@
+sequenceDiagram
+    Client ->> Server: connect()
+    Client ->> Server: fetchMissions()
+    Client2 ->> Server: connect()
+    Client2 ->>+ Server: startMission()
+    Server ->> Client: missionStarted()
+    Server ->>- Client2: missionStarted() 
+    Client2 ->> Server: identifyRobot(id)
+    loop
+        break
+            Client2 ->>+ Server: finishMission()
+            par
+                Server ->>- Client: missionFinished()
+            and
+                Server ->> Client2: missionFinished()
+            end
+        end
+        par [broadcast 1 Hz]
+            Server ->> Client: statusRobot()
+        and
+            Server ->> Client2: statusRobot()
+        end
+    opt
+        Client ->> Server: returnToBase()
+    end
+    end
+

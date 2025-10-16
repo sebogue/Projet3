@@ -1,0 +1,13 @@
+sequenceDiagram
+    Server --> BD: connect()
+    Robots ->> Server: connect()
+    Server ->> Robots: startMission()
+    loop each 1Hz
+        break server finish the mission
+            Server ->> Robots: missionFinished()
+            Server ->> BD: /POST /logs
+        end
+        Robots ->>+ Server: status
+        Server ->>- Server: saveState()
+    end
+

@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> Sleep
+    Sleep --> UpdateMission: startMission()
+    UpdateMission --> DiscoverSpace: missionUpdated()
+    DiscoverSpace --> Identify: identifyRobot()
+    DiscoverSpace --> RobotResolution: findRobot()
+    RobotResolution --> DiscoverSpace: resolutionDone()
+    Identify --> DiscoverSpace: IdentifyAccepted()
+    DiscoverSpace --> Sleep: finishMission() || battery < 0.3
+    Sleep --> Identify: identifyRobot()
+    Identify --> Sleep: IdentifyAccepted()
+    RobotResolution --> Identify: identifyRobot()
+    Identify --> RobotResolution: IdentifyAccepted()
+    Sleep --> [*]

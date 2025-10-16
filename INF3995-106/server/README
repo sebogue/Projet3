@@ -1,0 +1,104 @@
+**Notes: Le fichier permet de decrire le serveur**
+
+# Description
+
+Le serveur du projet permet de communiquer les robots avec l interface graphique.
+
+# Demarrer le projet
+
+## Sans Docker
+
+### Installer les dependances
+
+```bash
+# Install ROS dependencies
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+sudo apt install curl
+curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
+sudo apt update
+sudo apt install ros-noetic-desktop-full
+
+# Install nodejs dependencies
+sudo apt install nodejs
+sudo apt install npm
+```
+
+### demarrer le ROS noeud maitre
+
+```bash
+export ROS_IP=<lan-ip>
+source <path-to-ros-setup-script>
+roscore
+```
+
+## Démarrer la base de donnée
+### Installer mongodb
+```bash
+   brew tap mongodb/brew
+   brew install mongodb-community@7.0
+```
+### Création d'un répertoire de mongo
+```bash
+   cd
+   cd Desktop
+   mkdir -p mongo-dir/projet3/data
+```
+### Établir le bon path (attention NE PAS FAIRE ctrl-c après)
+```bash
+   mongod --dbpath mongo-dir/projet3/data
+```
+### Le serveur est maintenant prêt à être lancé !
+### demarrer le serveur
+
+```bash
+npm ci
+export ROS_IP=<lan-ip>
+source <path-to-ros-setup-script> 
+npm start
+```
+## Avec Docker
+
+### demarrer le serveur
+
+```bash
+    sudo docker-compose up
+```
+
+### reconstruire le docker
+
+```bash
+    sudo docker-compose build
+```
+
+### Effacer tous les docker
+
+```bash
+    sudo docker-compose down
+```
+## Contribuer
+
+Pour contribuer pour ameliorer le serveur, merci de bein vouloir suivre ces etapes:
+
+Cloner le repo sur votre machine locale:
+
+```bash
+   git clone https://gitlab.com/polytechnique-montr-al/inf3995/20233/equipe-106/INF3995-106.git
+   cd server
+```
+
+Creer une nouvelle branche pour les changements. La branche doit etre nome a partir de ce format:
+
+```bash
+git branch <number-of-the-gitlab-issue>-serveur-<short-description>
+```
+
+Commit les changement et rends les disponible:
+
+```bash
+git add .
+git commit -m "<commit-message>"
+```
+
+Creer une merge request et attend les revues de code
+
+Merci de contribuer sur notre serveur!

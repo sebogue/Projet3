@@ -1,0 +1,15 @@
+FROM node:16-alpine as base
+
+WORKDIR /app
+
+COPY package*.json ./
+
+EXPOSE 4200 8080
+
+RUN npm install @angular/cli@12 -g
+
+COPY . ./app
+
+RUN cd ./app && npm run build
+
+CMD cd ./app && ng serve --host 0.0.0.0

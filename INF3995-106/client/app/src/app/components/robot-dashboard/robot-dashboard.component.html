@@ -1,0 +1,54 @@
+<div class="robot-dashboard">
+  <div class="robot-container">
+    <h2 class="dashboard-title">Robot Dashboard</h2>
+    <div class="robot-interface" *ngFor="let robot of robots">
+      <div class="robot-details">
+        <h3>Robot ID: {{ robot.id }}</h3>
+        <p>Battery Level: {{ robot.batteryLevel }}%</p>
+        <p>Position: {{ robot.position }}</p>
+        <p>State: {{ robot.state }}</p>
+        <button (click)="identifyRobot(robot)" [disabled]="missionStarted" class="robot-button">Identify</button>
+        <button (click)="onUpdateClick(robot)" class="robot-button">Update</button>
+        <button (click)="onReturnClick(robot)" class="robot-button">Return</button>
+      </div>
+      <div class="robot-icon">
+        <i class="fas fa-robot"></i>
+      </div>
+      <div class="robot-checkbox">
+        <input
+          type="checkbox"
+          [(ngModel)]="robot.selected"
+          (change)="update(robot, $event)"
+          [disabled]="missionStarted"
+        />
+      </div>
+    </div>
+  </div>
+  <div class="mission-control">
+  <button
+      (click)="startMission()"
+      class="button-start-mission"
+    >
+      Start Mission
+  </button>
+    <button (click)="endMission()" class="button-end-mission">
+      End Mission
+    </button>
+    <button (click)="fetchMission()" class="button-fetch-mission">
+      Fetch Mission
+      <i class="fa fa-filter"></i>
+    </button>
+    <div class="past-mission">
+      <ul *ngIf="this.previousMission">
+        <li class="mission-list" *ngFor="let mission of this.previousMission">
+          id: {{mission.missionId}}
+          date:  {{mission.date}}
+          time:  {{mission.time}}
+          robot: {{mission.robotId}}
+        </li>
+      </ul>
+    <div *ngIf="selectedRobots.length === 0 && missionStarted" class="mission-error">
+      You must select at least one robot to start the mission.
+    </div>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+/* src/app/robot-interface/robot-interface.component.css */
+
+.robot-interface {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .robot-interface h2 {
+    font-size: 24px;
+    color: #333;
+  }
+  
+  .robot-interface p {
+    font-size: 18px;
+    color: #901f1f;
+    margin: 10px 0;
+  }
+  
+  .robot-interface button {
+    background-color: #3f5a78;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  .robot-interface button:hover {
+    background-color: #0056b3;
+  }
+/* Add this CSS to your component's stylesheet */
+
+/* Style for the "Identify" button */
+.identify-button {
+    background-color: #007bff; /* Blue background */
+    color: #ffffff; /* White text */
+    padding: 8px 16px; /* Padding around text */
+    border: none; /* No border */
+    border-radius: 4px; /* Rounded corners */
+    cursor: pointer; /* Cursor on hover */
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: background-color 0.3s, transform 0.2s;
+  }
+  
+  /* Hover effect for the "Identify" button */
+  .identify-button:hover {
+    background-color: #0056b3; /* Darker blue background on hover */
+    transform: scale(1.05); /* Slight zoom effect on hover */
+  }
+  
